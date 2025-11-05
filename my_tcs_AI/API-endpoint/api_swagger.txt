@@ -1,0 +1,273 @@
+# Books API Documentation
+
+## Overview
+The Books API allows you to manage a collection of books. You can create, read, update, and delete books in your collection.
+
+## Base URL
+```
+https://api.example.com
+```
+
+## Data Schema
+
+### Book Object
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `id` | string | No | The auto-generated id of the book |
+| `title` | string | Yes | The title of your book |
+| `description` | string | Yes | The book explanation |
+| `published` | boolean | Yes | Whether you have finished reading the book |
+| `createdAt` | string (date) | No | The date the book was added |
+
+### Example Book Object
+```json
+{
+  "id": "64f1a2b3c4d5e6f7g8h9i0j1",
+  "title": "The Great Gatsby",
+  "description": "A classic American novel about the Jazz Age",
+  "published": true,
+  "createdAt": "2024-01-15"
+}
+```
+
+## Endpoints
+
+### GET /book
+**Summary**: Lists all the books
+
+**Description**: Retrieves a list of all books in the collection.
+
+**Request**:
+```http
+GET /book HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+```
+
+**Response**:
+
+**200 OK** - Success
+```json
+[
+  {
+    "id": "64f1a2b3c4d5e6f7g8h9i0j1",
+    "title": "The Great Gatsby",
+    "description": "A classic American novel about the Jazz Age",
+    "published": true,
+    "createdAt": "2024-01-15"
+  },
+  {
+    "id": "64f1a2b3c4d5e6f7g8h9i0j2",
+    "title": "To Kill a Mockingbird",
+    "description": "A novel about racial injustice in the American South",
+    "published": false,
+    "createdAt": "2024-01-16"
+  }
+]
+```
+
+---
+
+### POST /book
+**Summary**: Create a new book
+
+**Description**: Creates a new book in the collection.
+
+**Request**:
+```http
+POST /book HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+{
+  "title": "1984",
+  "description": "A dystopian social science fiction novel",
+  "published": true
+}
+```
+
+**Response**:
+
+**200 OK** - Book created successfully
+```json
+{
+  "id": "64f1a2b3c4d5e6f7g8h9i0j3",
+  "title": "1984",
+  "description": "A dystopian social science fiction novel",
+  "published": true,
+  "createdAt": "2024-01-17"
+}
+```
+
+**500 Internal Server Error** - Server error
+```json
+{
+  "error": "Some server error"
+}
+```
+
+---
+
+### GET /book/{id}
+**Summary**: Get the book by id
+
+**Description**: Retrieves a specific book by its ID.
+
+**Parameters**:
+- `id` (path, required): The book id (string)
+
+**Request**:
+```http
+GET /book/64f1a2b3c4d5e6f7g8h9i0j1 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+```
+
+**Response**:
+
+**200 OK** - Book found
+```json
+{
+  "id": "64f1a2b3c4d5e6f7g8h9i0j1",
+  "title": "The Great Gatsby",
+  "description": "A classic American novel about the Jazz Age",
+  "published": true,
+  "createdAt": "2024-01-15"
+}
+```
+
+**404 Not Found** - Book not found
+```json
+{
+  "error": "The book was not found"
+}
+```
+
+---
+
+### PUT /book/{id}
+**Summary**: Update the book by the id
+
+**Description**: Updates an existing book by its ID.
+
+**Parameters**:
+- `id` (path, required): The book id (string)
+
+**Request**:
+```http
+PUT /book/64f1a2b3c4d5e6f7g8h9i0j1 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+
+{
+  "title": "The Great Gatsby - Updated",
+  "description": "An updated classic American novel about the Jazz Age",
+  "published": true
+}
+```
+
+**Response**:
+
+**200 OK** - Book updated successfully
+```json
+{
+  "id": "64f1a2b3c4d5e6f7g8h9i0j1",
+  "title": "The Great Gatsby - Updated",
+  "description": "An updated classic American novel about the Jazz Age",
+  "published": true,
+  "createdAt": "2024-01-15"
+}
+```
+
+**404 Not Found** - Book not found
+```json
+{
+  "error": "The book was not found"
+}
+```
+
+**500 Internal Server Error** - Server error
+```json
+{
+  "error": "Some error happened"
+}
+```
+
+---
+
+### DELETE /book/{id}
+**Summary**: Remove the book by id
+
+**Description**: Deletes a book from the collection by its ID.
+
+**Parameters**:
+- `id` (path, required): The book id (string)
+
+**Request**:
+```http
+DELETE /book/64f1a2b3c4d5e6f7g8h9i0j1 HTTP/1.1
+Host: api.example.com
+Content-Type: application/json
+```
+
+**Response**:
+
+**200 OK** - Book deleted successfully
+```json
+{
+  "message": "The book was deleted"
+}
+```
+
+**404 Not Found** - Book not found
+```json
+{
+  "error": "The book was not found"
+}
+```
+
+## Error Handling
+
+All endpoints may return the following common errors:
+
+| Status Code | Description |
+|-------------|-------------|
+| 400 | Bad Request - Invalid input data |
+| 404 | Not Found - Resource not found |
+| 500 | Internal Server Error - Server error |
+
+## Usage Examples
+
+### Create a book
+```bash
+curl -X POST "https://api.example.com/book" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "The Catcher in the Rye",
+    "description": "A coming-of-age story",
+    "published": false
+  }'
+```
+
+### Get all books
+```bash
+curl -X GET "https://api.example.com/book" \
+  -H "Content-Type: application/json"
+```
+
+### Update a book
+```bash
+curl -X PUT "https://api.example.com/book/64f1a2b3c4d5e6f7g8h9i0j1" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "title": "Updated Book Title",
+    "description": "Updated description",
+    "published": true
+  }'
+```
+
+### Delete a book
+```bash
+curl -X DELETE "https://api.example.com/book/64f1a2b3c4d5e6f7g8h9i0j1" \
+  -H "Content-Type: application/json"
+```
